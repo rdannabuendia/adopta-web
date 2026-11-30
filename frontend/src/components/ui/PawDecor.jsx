@@ -1,5 +1,6 @@
 import huella from "/public/icons/huellas/huella_g.svg";
 import "../../styles/PawDecor.css";
+import PropTypes from "prop-types";
 
 export default function PawDecor({ className = "" }) {
   return (
@@ -12,3 +13,7 @@ export default function PawDecor({ className = "" }) {
     />
   );
 }
+
+PawDecor.propTypes = {
+  className: PropTypes.string,
+};

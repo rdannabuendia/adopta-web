@@ -1,3 +1,4 @@
+import PropTypes from "prop-types";
 import BaseButton from "../ui/BaseButton";
 import "../../styles/Pagination.css";
 
@@ -24,3 +25,11 @@ export default function Pagination({ page, totalPages, total, pageSize, onChange
     </nav>
   );
 }
+
+Pagination.propTypes = {
+  page: PropTypes.number.isRequired,
+  totalPages: PropTypes.number.isRequired,
+  total: PropTypes.number,
+  pageSize: PropTypes.number.isRequired,
+  onChange: PropTypes.func.isRequired,
+};

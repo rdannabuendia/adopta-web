@@ -1,5 +1,6 @@
 import { useState } from "react";
 import "../../styles/TagInput.css";
+import PropTypes from "prop-types";
 
 export default function TagInput({
   label, value = [], onChange, suggestions = [], max = 8, maxLength = 30, hint, error,
@@ -72,3 +73,14 @@ export default function TagInput({
     </div>
   );
 }
+
+TagInput.propTypes = {
+  label: PropTypes.string,
+  value: PropTypes.arrayOf(PropTypes.string),
+  onChange: PropTypes.func.isRequired,
+  suggestions: PropTypes.arrayOf(PropTypes.string),
+  max: PropTypes.number,
+  maxLength: PropTypes.number,
+  hint: PropTypes.string,
+  error: PropTypes.string,
+};

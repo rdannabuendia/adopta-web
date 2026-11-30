@@ -1,12 +1,6 @@
 import { forwardRef, useId } from "react";
+import PropTypes from "prop-types";
 
-/**
- * Props
- *  label, error, hint, fullWidth: igual que BaseInput
- *  options:     ["Refugio", ...] o [{ value, label }]
- *  placeholder: texto de la opción vacía
- *  ...rest:     props nativas de <select> (name, value, onChange, required…)
- */
 const BaseSelect = forwardRef(function BaseSelect(
   {
     label,
@@ -80,5 +74,24 @@ const BaseSelect = forwardRef(function BaseSelect(
     </div>
   );
 });
+
+BaseSelect.propTypes = {
+  label: PropTypes.node,
+  options: PropTypes.arrayOf(
+    PropTypes.oneOfType([
+      PropTypes.string,
+      PropTypes.shape({
+        value: PropTypes.oneOfType([PropTypes.string, PropTypes.number]).isRequired,
+        label: PropTypes.node.isRequired,
+      }),
+    ])
+  ),
+  placeholder: PropTypes.string,
+  error: PropTypes.oneOfType([PropTypes.string, PropTypes.bool]),
+  hint: PropTypes.node,
+  fullWidth: PropTypes.bool,
+  className: PropTypes.string,
+  id: PropTypes.string,
+};
 
 export default BaseSelect;

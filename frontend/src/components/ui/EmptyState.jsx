@@ -1,4 +1,5 @@
 import "../../styles/EmptyState.css";
+import PropTypes from "prop-types";
 
 /** icon: elemento opcional · action: normalmente un <BaseButton> */
 export default function EmptyState({ icon, title, description, action, className = "" }) {
@@ -11,3 +12,11 @@ export default function EmptyState({ icon, title, description, action, className
     </div>
   );
 }
+
+EmptyState.propTypes = {
+  icon: PropTypes.node,
+  title: PropTypes.node,
+  description: PropTypes.node,
+  action: PropTypes.node,
+  className: PropTypes.string,
+};

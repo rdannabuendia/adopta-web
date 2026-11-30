@@ -1,5 +1,6 @@
 import { useId, useState } from "react";
 import "../../styles/Tabs.css";
+import PropTypes from "prop-types";
 
 export default function Tabs({ tabs, initialTab, className = "" }) {
   const [active, setActive] = useState(initialTab ?? tabs[0]?.id);
@@ -58,3 +59,15 @@ export default function Tabs({ tabs, initialTab, className = "" }) {
     </div>
   );
 }
+
+Tabs.propTypes = {
+  tabs: PropTypes.arrayOf(
+    PropTypes.shape({
+      id: PropTypes.oneOfType([PropTypes.string, PropTypes.number]).isRequired,
+      label: PropTypes.node.isRequired,
+      content: PropTypes.node,
+    })
+  ).isRequired,
+  initialTab: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
+  className: PropTypes.string,
+};

@@ -1,10 +1,7 @@
 import Card from "./Card";
 import "../../styles/ActivityList.css";
+import PropTypes from "prop-types";
 
-/**
- * Lista cronológica corta ("Actividad reciente").
- *  items: [{ id, text, detail?, date? }]   date ya formateada
- */
 export default function ActivityList({ title = "Actividad reciente", items = [], emptyText = "Sin actividad registrada.", className = "" }) {
   return (
     <Card padded className={["activity-list", className].filter(Boolean).join(" ")}>
@@ -25,3 +22,17 @@ export default function ActivityList({ title = "Actividad reciente", items = [],
     </Card>
   );
 }
+
+ActivityList.propTypes = {
+  title: PropTypes.string,
+  items: PropTypes.arrayOf(
+    PropTypes.shape({
+      id: PropTypes.oneOfType([PropTypes.string, PropTypes.number]).isRequired,
+      text: PropTypes.node.isRequired,
+      detail: PropTypes.node,
+      date: PropTypes.string,
+    })
+  ),
+  emptyText: PropTypes.string,
+  className: PropTypes.string,
+};

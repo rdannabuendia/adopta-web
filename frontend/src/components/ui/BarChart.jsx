@@ -1,10 +1,6 @@
 import "../../styles/BarChart.css";
+import PropTypes from "prop-types";
 
-/**
- * Gráfica de barras verticales simple (sin librerías).
- *  data: [{ label, value }]    title: nombre accesible de la gráfica
- * La última barra (mes actual) va en el tono fuerte.
- */
 export default function BarChart({ data = [], title, unit = "", height = 240 }) {
   const max = Math.max(1, ...data.map((d) => d.value));
   const resumen = data.map((d) => `${d.label}: ${d.value}`).join(", ");
@@ -28,3 +24,15 @@ export default function BarChart({ data = [], title, unit = "", height = 240 }) 
     </div>
   );
 }
+
+BarChart.propTypes = {
+  data: PropTypes.arrayOf(
+    PropTypes.shape({
+      label: PropTypes.string.isRequired,
+      value: PropTypes.number.isRequired,
+    })
+  ),
+  title: PropTypes.string,
+  unit: PropTypes.string,
+  height: PropTypes.number,
+};

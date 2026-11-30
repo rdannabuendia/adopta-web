@@ -1,5 +1,6 @@
 import { useId } from "react";
 import "../../styles/ChoiceCards.css";
+import PropTypes from "prop-types";
 
 /**
  * Selector de una opción entre pocas, con tarjetas grandes (radio accesible).
@@ -37,3 +38,22 @@ export default function ChoiceCards({ legend, options = [], value, onChange, nam
     </fieldset>
   );
 }
+
+ChoiceCards.propTypes = {
+  legend: PropTypes.node,
+  options: PropTypes.arrayOf(
+    PropTypes.shape({
+      value: PropTypes.oneOfType([PropTypes.string, PropTypes.number]).isRequired,
+      label: PropTypes.node.isRequired,
+      description: PropTypes.node,
+      tone: PropTypes.oneOf(["success", "danger", "teal"]),
+      icon: PropTypes.node,
+    })
+  ),
+  value: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
+  onChange: PropTypes.func,
+  name: PropTypes.string,
+  error: PropTypes.string,
+  disabled: PropTypes.bool,
+  className: PropTypes.string,
+};

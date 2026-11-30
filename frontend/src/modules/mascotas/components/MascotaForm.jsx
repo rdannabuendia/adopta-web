@@ -1,4 +1,5 @@
-import { useState } from "react";
+import PropTypes from "prop-types";
+import { useReducer } from "react";
 import Alert from "../../../components/ui/Alert";
 import BaseButton from "../../../components/ui/BaseButton";
 import BaseCheckbox from "../../../components/ui/BaseCheckbox";
@@ -19,6 +20,24 @@ export const EMPTY_MASCOTA = {
   vacunado: false, esterilizado: false, caracteristicas: [],
 };
 
+// Estado del formulario con useReducer: valores, fotos y errores cambian juntos según la acción.
+function formReducer(state, action) {
+  switch (action.type) {
+    case "SET_FIELD":
+      return {
+        ...state,
+        values: { ...state.values, [action.name]: action.value },
+        errors: { ...state.errors, [action.name]: undefined },
+      };
+    case "SET_PHOTOS":
+      return { ...state, photos: action.photos };
+    case "SET_ERRORS":
+      return { ...state, errors: action.errors };
+    default:
+      return state;
+  }
+}
+
 export default function MascotaForm({
   initialValues = EMPTY_MASCOTA,
   initialPhotos = { items: [], principalKey: null },
@@ -28,14 +47,15 @@ export default function MascotaForm({
   cancelTo,
   onSubmit,
 }) {
-  const [v, setV] = useState({ ...EMPTY_MASCOTA, ...initialValues });
-  const [photos, setPhotos] = useState(initialPhotos);
-  const [errors, setErrors] = useState({});
+  const [state, dispatch] = useReducer(formReducer, {
+    values: { ...EMPTY_MASCOTA, ...initialValues },
+    photos: initialPhotos,
+    errors: {},
+  });
+  const { values: v, photos, errors } = state;
 
-  const set = (name, value) => {
-    setV((x) => ({ ...x, [name]: value }));
-    setErrors((e) => ({ ...e, [name]: undefined }));
-  };
+  const set = (name, value) => dispatch({ type: "SET_FIELD", name, value });
+  const setPhotos = (next) => dispatch({ type: "SET_PHOTOS", photos: next });
   const onChange = (e) => {
     const { name, type, value, checked } = e.target;
     set(name, type === "checkbox" ? checked : value);
@@ -57,7 +77,7 @@ export default function MascotaForm({
   const handleSubmit = (e) => {
     e.preventDefault();
     const er = validate();
-    setErrors(er);
+    dispatch({ type: "SET_ERRORS", errors: er });
     if (Object.keys(er).length) {
       document.querySelector(".has-error, .photo-picker__error")?.scrollIntoView({ behavior: "smooth", block: "center" });
       return;
@@ -152,3 +172,16 @@ export default function MascotaForm({
     </form>
   );
 }
+
+MascotaForm.propTypes = {
+  initialValues: PropTypes.object,
+  initialPhotos: PropTypes.shape({
+    items: PropTypes.array,
+    principalKey: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
+  }),
+  submitLabel: PropTypes.string,
+  saving: PropTypes.bool,
+  error: PropTypes.string,
+  cancelTo: PropTypes.string,
+  onSubmit: PropTypes.func.isRequired,
+};

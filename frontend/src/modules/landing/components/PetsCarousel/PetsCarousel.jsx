@@ -1,3 +1,4 @@
+import PropTypes from "prop-types";
 import { useCallback, useEffect, useRef, useState } from "react";
 import BaseButton from "../../../../components/ui/BaseButton";
 import landingService from "../../services/landing.service";
@@ -352,3 +353,26 @@ export default function PetsCarousel() {
     </section>
   );
 }
+
+PetPhoto.propTypes = { pet: PropTypes.shape({
+    nombre: PropTypes.string,
+    especie: PropTypes.string,
+    sexo: PropTypes.string,
+    raza: PropTypes.string,
+    tamano: PropTypes.string,
+    edadAproximada: PropTypes.string,
+    organizacion: PropTypes.string,
+    fotoUrl: PropTypes.string,
+  }).isRequired };
+PetCard.propTypes = { pet: PropTypes.shape({
+    nombre: PropTypes.string,
+    especie: PropTypes.string,
+    sexo: PropTypes.string,
+    raza: PropTypes.string,
+    tamano: PropTypes.string,
+    edadAproximada: PropTypes.string,
+    organizacion: PropTypes.string,
+    fotoUrl: PropTypes.string,
+  }).isRequired };
+MaskIcon.propTypes = { src: PropTypes.string.isRequired, className: PropTypes.string };
+Svg.propTypes = { children: PropTypes.node, className: PropTypes.string };

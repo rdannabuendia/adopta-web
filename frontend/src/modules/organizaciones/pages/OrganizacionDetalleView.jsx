@@ -1,3 +1,4 @@
+import PropTypes from "prop-types";
 import Alert from "../../../components/ui/Alert";
 import DocumentList from "../../../components/ui/DocumentList";
 import EntityDetail from "../../../components/ui/EntityDetail";
@@ -13,7 +14,6 @@ const TIPO_DOCUMENTO = {
   IdentificacionResponsable: "Identificación del responsable",
 };
 
-/** Sirve para organizaciones y solicitudes. actions: botones de la pantalla. */
 export default function OrganizacionDetalleView({ org, actions }) {
   const direccion = [org.direccion, org.ciudad].filter(Boolean).join(", ");
   const redes = [
@@ -71,3 +71,20 @@ export default function OrganizacionDetalleView({ org, actions }) {
     />
   );
 }
+
+OrganizacionDetalleView.propTypes = {
+  org: PropTypes.shape({
+    nombre: PropTypes.string,
+    correo: PropTypes.string,
+    telefono: PropTypes.string,
+    direccion: PropTypes.string,
+    ciudad: PropTypes.string,
+    estado: PropTypes.string,
+    fotoUrl: PropTypes.string,
+    facebook: PropTypes.string,
+    instagram: PropTypes.string,
+    youtube: PropTypes.string,
+    documentos: PropTypes.array,
+  }).isRequired,
+  actions: PropTypes.node,
+};

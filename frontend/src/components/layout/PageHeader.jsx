@@ -1,3 +1,4 @@
+import PropTypes from "prop-types";
 import Breadcrumbs from "../ui/Breadcrumbs";
 
 export default function PageHeader({ title, description, breadcrumbs = [], actions }) {
@@ -12,3 +13,13 @@ export default function PageHeader({ title, description, breadcrumbs = [], actio
     </header>
   );
 }
+
+PageHeader.propTypes = {
+  title: PropTypes.node.isRequired,
+  description: PropTypes.node,
+  breadcrumbs: PropTypes.arrayOf(PropTypes.shape({
+    label: PropTypes.string.isRequired,
+    to: PropTypes.string,
+  })),
+  actions: PropTypes.node,
+};

@@ -3,6 +3,7 @@ import Card from "./Card";
 import IconButton from "./IconButton";
 import { CloseIcon } from "./Icons";
 import "../../styles/FilterPanel.css";
+import PropTypes from "prop-types";
 
 export default function FilterPanel({
   title = "Criterios de búsqueda",
@@ -39,3 +40,13 @@ export default function FilterPanel({
     </form>
   );
 }
+
+FilterPanel.propTypes = {
+  title: PropTypes.string,
+  applyLabel: PropTypes.string,
+  clearLabel: PropTypes.string,
+  onApply: PropTypes.func,
+  onClear: PropTypes.func,
+  onClose: PropTypes.func,
+  children: PropTypes.node,
+};

@@ -1,3 +1,4 @@
+import PropTypes from "prop-types";
 import { useEffect, useRef, useState } from "react";
 import "./HowItWorks.css";
 
@@ -136,3 +137,5 @@ export default function HowItWorks() {
     </section>
   );
 }
+
+MaskIcon.propTypes = { src: PropTypes.string.isRequired, className: PropTypes.string };

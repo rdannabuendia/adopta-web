@@ -1,3 +1,4 @@
+import PropTypes from "prop-types";
 import "./About.css";
 import iconInfo from "/public/icons/land-ing/escudo_landing.svg";
 import iconSeguro from "/public/icons/land-ing/corazon_landing.svg";
@@ -71,3 +72,5 @@ export default function About() {
     </section>
   );
 }
+
+HuellaLogo.propTypes = { className: PropTypes.string };

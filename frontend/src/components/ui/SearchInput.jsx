@@ -1,6 +1,7 @@
 import BaseInput from "./BaseInput";
 import { SearchIcon } from "./Icons";
 import "../../styles/ListToolbar.css";
+import PropTypes from "prop-types";
 
 export default function SearchInput({ value, onChange, placeholder = "Buscar…", label = "Buscar", className = "", ...rest }) {
   return (
@@ -16,3 +17,11 @@ export default function SearchInput({ value, onChange, placeholder = "Buscar…"
     />
   );
 }
+
+SearchInput.propTypes = {
+  value: PropTypes.string,
+  onChange: PropTypes.func.isRequired,
+  placeholder: PropTypes.string,
+  label: PropTypes.string,
+  className: PropTypes.string,
+};

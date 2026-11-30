@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import "../../styles/BaseButton.css";
+import PropTypes from "prop-types";
 
 /**
  * Props
@@ -79,3 +80,18 @@ export default function BaseButton({
     </button>
   );
 }
+
+BaseButton.propTypes = {
+  variant: PropTypes.oneOf(["primary", "secondary", "link"]),
+  size: PropTypes.oneOf(["xs", "sm", "md", "lg"]),
+  to: PropTypes.string,
+  href: PropTypes.string,
+  icon: PropTypes.node,
+  iconRight: PropTypes.node,
+  loading: PropTypes.bool,
+  disabled: PropTypes.bool,
+  fullWidth: PropTypes.bool,
+  className: PropTypes.string,
+  children: PropTypes.node,
+  type: PropTypes.oneOf(["button", "submit", "reset"]),
+};

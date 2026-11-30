@@ -1,6 +1,7 @@
 import { useId, useRef, useState } from "react";
 import { CloseIcon, FileTextIcon, UploadCloudIcon } from "./Icons";
 import "../../styles/FileUpload.css";
+import PropTypes from "prop-types";
 
 function formatSize(bytes) {
   if (bytes < 1024 * 1024) return `${Math.max(1, Math.round(bytes / 1024))} KB`;
@@ -149,3 +150,16 @@ export default function FileUpload({
     </div>
   );
 }
+
+FileUpload.propTypes = {
+  label: PropTypes.string,
+  required: PropTypes.bool,
+  value: PropTypes.instanceOf(File),
+  onChange: PropTypes.func,
+  error: PropTypes.string,
+  accept: PropTypes.string,
+  maxSizeMB: PropTypes.number,
+  hint: PropTypes.string,
+  disabled: PropTypes.bool,
+  className: PropTypes.string,
+};

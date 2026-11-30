@@ -1,3 +1,4 @@
+import PropTypes from "prop-types";
 import { Link } from "react-router-dom";
 import Avatar from "../ui/Avatar";
 import DropdownMenu from "../ui/DropdownMenu";
@@ -55,3 +56,16 @@ export default function Topbar({ user, title, menuOpen, onToggleMenu, onLogout }
     </header>
   );
 }
+
+Topbar.propTypes = {
+  user: PropTypes.shape({
+    nombre: PropTypes.string,
+    email: PropTypes.string,
+    rol: PropTypes.string,
+    fotoUrl: PropTypes.string,
+  }),
+  title: PropTypes.node,
+  menuOpen: PropTypes.bool,
+  onToggleMenu: PropTypes.func,
+  onLogout: PropTypes.func,
+};

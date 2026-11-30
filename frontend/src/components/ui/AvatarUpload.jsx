@@ -3,6 +3,7 @@ import Avatar from "./Avatar";
 import BaseButton from "./BaseButton";
 import { UploadCloudIcon } from "./Icons";
 import "../../styles/AvatarUpload.css";
+import PropTypes from "prop-types";
 
 export default function AvatarUpload({
   name,
@@ -29,7 +30,7 @@ export default function AvatarUpload({
 
   const handlePick = (e) => {
     const picked = e.target.files?.[0];
-    e.target.value = ""; // permite volver a elegir el mismo archivo
+    e.target.value = ""; 
     if (!picked) return;
 
     if (!["image/jpeg", "image/png"].includes(picked.type)) return setError("Usa una imagen JPG o PNG.");
@@ -67,3 +68,13 @@ export default function AvatarUpload({
     </div>
   );
 }
+
+AvatarUpload.propTypes = {
+  name: PropTypes.string,
+  currentUrl: PropTypes.string,
+  file: PropTypes.instanceOf(File),
+  onChange: PropTypes.func,
+  onRemove: PropTypes.func,
+  maxSizeMB: PropTypes.number,
+  disabled: PropTypes.bool,
+};

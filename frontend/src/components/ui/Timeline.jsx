@@ -1,4 +1,5 @@
 import "../../styles/Timeline.css";
+import PropTypes from "prop-types";
 
 /**
  * Línea de tiempo vertical (historial de un trámite).
@@ -27,3 +28,17 @@ export default function Timeline({ items = [], emptyText = "Sin movimientos regi
     </ol>
   );
 }
+
+Timeline.propTypes = {
+  items: PropTypes.arrayOf(
+    PropTypes.shape({
+      id: PropTypes.oneOfType([PropTypes.string, PropTypes.number]).isRequired,
+      label: PropTypes.node.isRequired,
+      date: PropTypes.string,
+      detail: PropTypes.node,
+      current: PropTypes.bool,
+    })
+  ),
+  emptyText: PropTypes.string,
+  className: PropTypes.string,
+};

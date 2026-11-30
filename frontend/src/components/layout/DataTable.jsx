@@ -1,3 +1,5 @@
+import { Fragment } from "react";
+import PropTypes from "prop-types";
 import Card from "../ui/Card";
 import EmptyState from "../ui/EmptyState";
 import "../../styles/DataTable.css";
@@ -11,6 +13,7 @@ export default function DataTable({
   footer,
   caption,
   className = "",
+  renderDetail,
 }) {
   return (
     <Card className={["data-table-card", className].filter(Boolean).join(" ")}>
@@ -27,15 +30,27 @@ export default function DataTable({
             </tr>
           </thead>
           <tbody className={loading ? "is-loading" : undefined}>
-            {rows.map((row) => (
-              <tr key={typeof rowKey === "function" ? rowKey(row) : row[rowKey]}>
-                {columns.map((c) => (
-                  <td key={c.key} style={{ textAlign: c.align }}>
-                    {c.render ? c.render(row) : row[c.key] ?? "—"}
-                  </td>
-                ))}
-              </tr>
-            ))}
+            {rows.map((row) => {
+              const key = typeof rowKey === "function" ? rowKey(row) : row[rowKey];
+              const detail = renderDetail?.(row);
+              // Fragment con key: cada elemento de la lista devuelve dos <tr> hermanos (fila + detalle opcional)
+              return (
+                <Fragment key={key}>
+                  <tr>
+                    {columns.map((c) => (
+                      <td key={c.key} style={{ textAlign: c.align }}>
+                        {c.render ? c.render(row) : row[c.key] ?? "—"}
+                      </td>
+                    ))}
+                  </tr>
+                  {detail && (
+                    <tr className="data-table__detail">
+                      <td colSpan={columns.length}>{detail}</td>
+                    </tr>
+                  )}
+                </Fragment>
+              );
+            })}
           </tbody>
         </table>
       </div>
@@ -46,3 +61,21 @@ export default function DataTable({
     </Card>
   );
 }
+
+DataTable.propTypes = {
+  columns: PropTypes.arrayOf(PropTypes.shape({
+    key: PropTypes.string.isRequired,
+    header: PropTypes.node,
+    render: PropTypes.func,
+    width: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
+    align: PropTypes.string,
+  })).isRequired,
+  rows: PropTypes.array,
+  rowKey: PropTypes.oneOfType([PropTypes.string, PropTypes.func]),
+  loading: PropTypes.bool,
+  empty: PropTypes.object,
+  footer: PropTypes.node,
+  caption: PropTypes.string,
+  className: PropTypes.string,
+  renderDetail: PropTypes.func,
+};

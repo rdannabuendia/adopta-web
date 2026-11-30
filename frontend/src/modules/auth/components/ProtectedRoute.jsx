@@ -1,3 +1,4 @@
+import PropTypes from "prop-types";
 import { Navigate, Outlet, useLocation } from "react-router-dom";
 import { getUser, isAuthenticated, logout, mustChangePassword } from "../services/authService";
 
@@ -33,3 +34,7 @@ export default function ProtectedRoute({ roles }) {
 
   return <Outlet />;
 }
+
+ProtectedRoute.propTypes = {
+  roles: PropTypes.arrayOf(PropTypes.string),
+};

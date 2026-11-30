@@ -1,4 +1,5 @@
 import "../../styles/InfoItem.css";
+import PropTypes from "prop-types";
 
 export default function InfoItem({ label, children, className = "" }) {
   const vacio = children === null || children === undefined || children === "";
@@ -11,3 +12,9 @@ export default function InfoItem({ label, children, className = "" }) {
     </div>
   );
 }
+
+InfoItem.propTypes = {
+  label: PropTypes.node,
+  children: PropTypes.node,
+  className: PropTypes.string,
+};

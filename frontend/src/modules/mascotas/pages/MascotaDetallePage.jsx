@@ -1,3 +1,4 @@
+import PropTypes from "prop-types";
 import { useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import Alert from "../../../components/ui/Alert";
@@ -158,3 +159,9 @@ export default function MascotaDetallePage() {
     </>
   );
 }
+
+Flag.propTypes = {
+  ok: PropTypes.bool,
+  yes: PropTypes.string.isRequired,
+  no: PropTypes.string.isRequired,
+};

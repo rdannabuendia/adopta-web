@@ -1,3 +1,4 @@
+import PropTypes from "prop-types";
 import Alert from "../../../components/ui/Alert";
 import Avatar from "../../../components/ui/Avatar";
 import BaseButton from "../../../components/ui/BaseButton";
@@ -17,12 +18,6 @@ import "../../../styles/Mascotas.css";
 
 const PAGE_SIZE = 9;
 const EMPTY = { especie: "", tamano: "", edad: "", estado: "" };
-
-/**
- * fetcher(params) -> { items, pagina, totalPaginas, total }
- * fetchKey: cambia cuando cambia el origen de datos (ej. id de organización)
- * showOrganizacion: muestra la organización en la tarjeta (vista del admin)
- */
 export default function MascotasExplorer({ fetcher, fetchKey, showOrganizacion = false, emptyAction }) {
   const f = useInstantFilters(EMPTY);
 
@@ -104,3 +99,10 @@ export default function MascotasExplorer({ fetcher, fetchKey, showOrganizacion =
     </>
   );
 }
+
+MascotasExplorer.propTypes = {
+  fetcher: PropTypes.func.isRequired,
+  fetchKey: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
+  showOrganizacion: PropTypes.bool,
+  emptyAction: PropTypes.node,
+};

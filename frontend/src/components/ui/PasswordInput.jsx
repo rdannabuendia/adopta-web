@@ -1,6 +1,7 @@
 import { useState } from "react";
 import BaseInput from "./BaseInput";
 import { EyeIcon, EyeOffIcon, LockIcon } from "./Icons";
+import PropTypes from "prop-types";
 
 /**
  * Input de contraseña con botón mostrar/ocultar.
@@ -27,3 +28,19 @@ export default function PasswordInput(props) {
     />
   );
 }
+
+PasswordInput.propTypes = {
+  label: PropTypes.node,
+  error: PropTypes.oneOfType([PropTypes.string, PropTypes.bool]),
+  hint: PropTypes.node,
+  fullWidth: PropTypes.bool,
+  className: PropTypes.string,
+  id: PropTypes.string,
+  name: PropTypes.string,
+  value: PropTypes.string,
+  onChange: PropTypes.func,
+  placeholder: PropTypes.string,
+  autoComplete: PropTypes.string,
+  required: PropTypes.bool,
+  disabled: PropTypes.bool,
+};

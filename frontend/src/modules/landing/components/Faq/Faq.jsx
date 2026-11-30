@@ -1,3 +1,4 @@
+import PropTypes from "prop-types";
 import { useEffect, useRef, useState } from "react";
 import "./Faq.css";
 import BaseButton from "../../../../components/ui/BaseButton";
@@ -194,3 +195,6 @@ export default function Faq() {
     </section>
   );
 }
+
+MaskIcon.propTypes = { src: PropTypes.string.isRequired, className: PropTypes.string };
+Heart.propTypes = { className: PropTypes.string };

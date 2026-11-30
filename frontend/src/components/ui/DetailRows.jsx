@@ -1,4 +1,5 @@
 import "../../styles/DetailRows.css";
+import PropTypes from "prop-types";
 
 export default function DetailRows({ items, className = "" }) {
   return (
@@ -12,3 +13,13 @@ export default function DetailRows({ items, className = "" }) {
     </dl>
   );
 }
+
+DetailRows.propTypes = {
+  items: PropTypes.arrayOf(
+    PropTypes.shape({
+      label: PropTypes.string.isRequired,
+      value: PropTypes.node,
+    })
+  ).isRequired,
+  className: PropTypes.string,
+};

@@ -1,3 +1,4 @@
+import PropTypes from "prop-types";
 import Alert from "../../../components/ui/Alert";
 import BarChart from "../../../components/ui/BarChart";
 import Card from "../../../components/ui/Card";
@@ -7,10 +8,6 @@ import { REPORTES_BREADCRUMB } from "../../../constants/reportes";
 import ReportesNav from "./ReportesNav";
 import "../../../styles/Reportes.css";
 
-/**
- * Estructura común de los reportes: encabezado, menú de reportes, tarjetas de indicadores y gráfica mensual.
- * Las pantallas solo aportan título, textos y los datos.
- */
 export default function ReporteLayout({ title, description, loading, error, columns = 4, cards, chartTitle, chartNote, serie, unit, children }) {
   return (
     <>
@@ -40,3 +37,20 @@ export default function ReporteLayout({ title, description, loading, error, colu
     </>
   );
 }
+
+ReporteLayout.propTypes = {
+  title: PropTypes.string.isRequired,
+  description: PropTypes.string,
+  loading: PropTypes.bool,
+  error: PropTypes.string,
+  columns: PropTypes.number,
+  cards: PropTypes.node,
+  chartTitle: PropTypes.string,
+  chartNote: PropTypes.string,
+  serie: PropTypes.arrayOf(PropTypes.shape({
+    etiqueta: PropTypes.string,
+    valor: PropTypes.number,
+  })),
+  unit: PropTypes.string,
+  children: PropTypes.node,
+};

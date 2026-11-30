@@ -1,3 +1,4 @@
+import PropTypes from "prop-types";
 import DetailRows from "../../../components/ui/DetailRows";
 import { formatDate } from "../../../utils/format";
 import { mediaUrl } from "../../../utils/media";
@@ -10,7 +11,6 @@ const CAMPOS = [
   ["observaciones", "Observaciones"],
 ];
 
-/** Un reporte de seguimiento enviado por el adoptante desde la app móvil. */
 export default function ReporteCard({ reporte }) {
   const filas = CAMPOS.filter(([k]) => reporte[k]?.trim()).map(([k, label]) => ({ label, value: reporte[k] }));
 
@@ -38,3 +38,15 @@ export default function ReporteCard({ reporte }) {
     </article>
   );
 }
+
+ReporteCard.propTypes = {
+  reporte: PropTypes.shape({
+    fecha: PropTypes.string,
+    comportamiento: PropTypes.string,
+    salud: PropTypes.string,
+    alimentacion: PropTypes.string,
+    adaptacion: PropTypes.string,
+    observaciones: PropTypes.string,
+    fotos: PropTypes.arrayOf(PropTypes.string).isRequired,
+  }).isRequired,
+};

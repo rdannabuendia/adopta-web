@@ -1,5 +1,6 @@
 import { useId, useRef, useState } from "react";
 import "../../styles/PhotoPicker.css";
+import PropTypes from "prop-types";
 
 const PERMITIDAS = ["jpg", "jpeg", "png"];
 const nuevaKey = () => `n${Math.random().toString(36).slice(2)}`;
@@ -127,3 +128,21 @@ export default function PhotoPicker({
     </div>
   );
 }
+
+PhotoPicker.propTypes = {
+  items: PropTypes.arrayOf(
+    PropTypes.shape({
+      key: PropTypes.string.isRequired,
+      src: PropTypes.string.isRequired,
+      id: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
+      file: PropTypes.instanceOf(File),
+    })
+  ).isRequired,
+  principalKey: PropTypes.string,
+  onChange: PropTypes.func.isRequired,
+  max: PropTypes.number,
+  maxSizeMB: PropTypes.number,
+  label: PropTypes.string,
+  required: PropTypes.bool,
+  error: PropTypes.string,
+};

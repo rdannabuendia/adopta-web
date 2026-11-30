@@ -1,5 +1,7 @@
 /* Iconos SVG inline (heredan el color con currentColor) */
 
+import PropTypes from "prop-types";
+
 export function MailIcon(props) {
   return (
     <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true" {...props}>
@@ -194,3 +196,37 @@ export function CheckAllIcon(props) {
     </svg>
   );
 }
+
+/** Props comunes: cualquier atributo de <svg>; se validan las más usadas. */
+const iconPropTypes = {
+  className: PropTypes.string,
+  width: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
+  height: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
+  fill: PropTypes.string,
+  "aria-hidden": PropTypes.oneOfType([PropTypes.string, PropTypes.bool]),
+};
+
+MailIcon.propTypes = iconPropTypes;
+LockIcon.propTypes = iconPropTypes;
+EyeIcon.propTypes = iconPropTypes;
+EyeOffIcon.propTypes = iconPropTypes;
+PawIcon.propTypes = iconPropTypes;
+UploadCloudIcon.propTypes = iconPropTypes;
+BuildingIcon.propTypes = iconPropTypes;
+FileTextIcon.propTypes = iconPropTypes;
+CloseIcon.propTypes = iconPropTypes;
+CheckCircleIcon.propTypes = iconPropTypes;
+HomeIcon.propTypes = iconPropTypes;
+ChartIcon.propTypes = iconPropTypes;
+UserIcon.propTypes = iconPropTypes;
+UsersIcon.propTypes = iconPropTypes;
+ClipboardIcon.propTypes = iconPropTypes;
+TimelineIcon.propTypes = iconPropTypes;
+LogoutIcon.propTypes = iconPropTypes;
+ChevronDownIcon.propTypes = iconPropTypes;
+MenuIcon.propTypes = iconPropTypes;
+ArrowLeftIcon.propTypes = iconPropTypes;
+EditIcon.propTypes = iconPropTypes;
+SearchIcon.propTypes = iconPropTypes;
+BellIcon.propTypes = iconPropTypes;
+CheckAllIcon.propTypes = iconPropTypes;

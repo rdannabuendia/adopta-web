@@ -1,4 +1,5 @@
 import "../../styles/IconButton.css";
+import PropTypes from "prop-types";
 
 /**
  * Props
@@ -26,3 +27,12 @@ export default function IconButton({
     </button>
   );
 }
+
+IconButton.propTypes = {
+  label: PropTypes.string.isRequired,
+  variant: PropTypes.oneOf(["ghost", "soft"]),
+  size: PropTypes.oneOf(["sm", "md", "lg"]),
+  className: PropTypes.string,
+  type: PropTypes.oneOf(["button", "submit", "reset"]),
+  children: PropTypes.node,
+};

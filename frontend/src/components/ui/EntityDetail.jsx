@@ -3,6 +3,7 @@ import Card from "./Card";
 import DetailRows from "./DetailRows";
 import InfoItem from "./InfoItem";
 import "../../styles/EntityDetail.css";
+import PropTypes from "prop-types";
 
 /**
  * Props
@@ -58,3 +59,27 @@ export default function EntityDetail({
     </div>
   );
 }
+
+EntityDetail.propTypes = {
+  title: PropTypes.string,
+  avatar: PropTypes.shape({
+    name: PropTypes.string,
+    src: PropTypes.string,
+  }),
+  rows: PropTypes.arrayOf(
+    PropTypes.shape({
+      label: PropTypes.string.isRequired,
+      value: PropTypes.node,
+    })
+  ),
+  mainFooter: PropTypes.node,
+  sideTitle: PropTypes.string,
+  sideItems: PropTypes.arrayOf(
+    PropTypes.shape({
+      label: PropTypes.string.isRequired,
+      value: PropTypes.node,
+    })
+  ),
+  sideFooter: PropTypes.node,
+  actions: PropTypes.node,
+};

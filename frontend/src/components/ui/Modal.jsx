@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef } from "react";
 import "../../styles/Modal.css";
+import PropTypes from "prop-types";
 
 export default function Modal({ open, title, onClose, children, footer, className = "" }) {
   const ref = useRef(null);
@@ -30,3 +31,12 @@ export default function Modal({ open, title, onClose, children, footer, classNam
     </dialog>
   );
 }
+
+Modal.propTypes = {
+  open: PropTypes.bool,
+  title: PropTypes.node,
+  onClose: PropTypes.func,
+  children: PropTypes.node,
+  footer: PropTypes.node,
+  className: PropTypes.string,
+};

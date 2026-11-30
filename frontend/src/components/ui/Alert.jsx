@@ -1,4 +1,5 @@
 import "../../styles/Alert.css";
+import PropTypes from "prop-types";
 
 export default function Alert({ variant = "info", className = "", children }) {
   return (
@@ -10,3 +11,9 @@ export default function Alert({ variant = "info", className = "", children }) {
     </div>
   );
 }
+
+Alert.propTypes = {
+  variant: PropTypes.oneOf(["info", "success", "error"]),
+  className: PropTypes.string,
+  children: PropTypes.node,
+};

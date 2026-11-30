@@ -1,4 +1,5 @@
 import { forwardRef, useId } from "react";
+import PropTypes from "prop-types";
 
 const BaseCheckbox = forwardRef(function BaseCheckbox(
   { children, error, className = "", id, ...rest },
@@ -31,5 +32,12 @@ const BaseCheckbox = forwardRef(function BaseCheckbox(
     </div>
   );
 });
+
+BaseCheckbox.propTypes = {
+  children: PropTypes.node,
+  error: PropTypes.oneOfType([PropTypes.string, PropTypes.bool]),
+  className: PropTypes.string,
+  id: PropTypes.string,
+};
 
 export default BaseCheckbox;

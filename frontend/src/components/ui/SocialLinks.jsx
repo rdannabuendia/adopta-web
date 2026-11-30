@@ -1,4 +1,5 @@
 import "../../styles/SocialLinks.css";
+import PropTypes from "prop-types";
 
 const ICONS = {
   facebook: <path d="M14 8h2V5h-2.5C11.6 5 10.5 6.2 10.5 8v2h-2v3h2v6h3v-6h2.2l.3-3h-2.5V8.4c0-.3.2-.4.5-.4Z" fill="currentColor" stroke="none" />,
@@ -33,3 +34,12 @@ export default function SocialLinks({ links = [] }) {
     </ul>
   );
 }
+
+SocialLinks.propTypes = {
+  links: PropTypes.arrayOf(
+    PropTypes.shape({
+      type: PropTypes.oneOf(["facebook", "instagram", "youtube"]).isRequired,
+      url: PropTypes.string.isRequired,
+    })
+  ),
+};

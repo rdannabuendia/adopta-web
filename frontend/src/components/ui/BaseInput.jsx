@@ -1,5 +1,6 @@
 import { forwardRef, useId } from "react";
 import "../../styles/BaseInput.css";
+import PropTypes from "prop-types";
 
 /**
  * Props
@@ -11,6 +12,7 @@ import "../../styles/BaseInput.css";
  *  fullWidth: ocupa todo el ancho del contenedor (true por defecto)
  *  ...rest:   cualquier prop nativa de <input> (type, name, value, onChange…)
  */
+
 const BaseInput = forwardRef(function BaseInput(
   {
     label,
@@ -91,5 +93,17 @@ const BaseInput = forwardRef(function BaseInput(
     </div>
   );
 });
+
+BaseInput.propTypes = {
+  label: PropTypes.node,
+  icon: PropTypes.node,
+  iconRight: PropTypes.node,
+  error: PropTypes.oneOfType([PropTypes.string, PropTypes.bool]),
+  hint: PropTypes.node,
+  fullWidth: PropTypes.bool,
+  className: PropTypes.string,
+  id: PropTypes.string,
+  type: PropTypes.string,
+};
 
 export default BaseInput;

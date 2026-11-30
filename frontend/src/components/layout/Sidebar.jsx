@@ -1,3 +1,4 @@
+import PropTypes from "prop-types";
 import { useEffect, useId, useState } from "react";
 import { NavLink, useLocation } from "react-router-dom";
 import { ChevronDownIcon, LogoutIcon } from "../ui/Icons";
@@ -104,3 +105,26 @@ export default function Sidebar({ items, open, onLogout }) {
     </nav>
   );
 }
+
+const navItemShape = PropTypes.shape({
+    label: PropTypes.string.isRequired,
+    to: PropTypes.string,
+    icon: PropTypes.elementType,
+    end: PropTypes.bool,
+    roles: PropTypes.arrayOf(PropTypes.string),
+    children: PropTypes.arrayOf(PropTypes.shape({
+      label: PropTypes.string.isRequired,
+      to: PropTypes.string.isRequired,
+      end: PropTypes.bool,
+    })),
+  });
+
+SidebarGroup.propTypes = {
+  item: navItemShape.isRequired,
+};
+
+Sidebar.propTypes = {
+  items: PropTypes.arrayOf(navItemShape).isRequired,
+  open: PropTypes.bool,
+  onLogout: PropTypes.func,
+};

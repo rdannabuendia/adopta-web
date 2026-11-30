@@ -1,6 +1,7 @@
 import { forwardRef, useId } from "react";
 import "../../styles/BaseInput.css";
 import "../../styles/BaseTextarea.css";
+import PropTypes from "prop-types";
 
 /** Props como BaseInput + rows y showCount (requiere maxLength y value) */
 const BaseTextarea = forwardRef(function BaseTextarea(
@@ -56,5 +57,16 @@ const BaseTextarea = forwardRef(function BaseTextarea(
     </div>
   );
 });
+
+BaseTextarea.propTypes = {
+  label: PropTypes.node,
+  error: PropTypes.oneOfType([PropTypes.string, PropTypes.bool]),
+  hint: PropTypes.node,
+  showCount: PropTypes.bool,
+  fullWidth: PropTypes.bool,
+  rows: PropTypes.number,
+  className: PropTypes.string,
+  id: PropTypes.string,
+};
 
 export default BaseTextarea;

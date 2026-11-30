@@ -1,3 +1,4 @@
+import PropTypes from "prop-types";
 import { useEffect, useRef, useState } from "react";
 import { scrollToSection } from "../../../../utils/scroll";
 import "./Footer.css";
@@ -185,3 +186,6 @@ export default function Footer() {
     </footer>
   );
 }
+
+MaskIcon.propTypes = { src: PropTypes.string.isRequired, className: PropTypes.string };
+Svg.propTypes = { children: PropTypes.node, className: PropTypes.string };

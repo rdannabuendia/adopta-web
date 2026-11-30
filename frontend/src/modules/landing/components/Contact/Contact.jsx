@@ -1,3 +1,4 @@
+import PropTypes from "prop-types";
 import { useEffect, useRef, useState } from "react";
 import BaseButton from "../../../../components/ui/BaseButton";
 import landingService from "../../services/landing.service";
@@ -311,3 +312,6 @@ export default function Contact() {
     </section>
   );
 }
+
+MaskIcon.propTypes = { src: PropTypes.string.isRequired, className: PropTypes.string };
+Icon.propTypes = { children: PropTypes.node, className: PropTypes.string };

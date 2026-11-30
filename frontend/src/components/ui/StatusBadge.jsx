@@ -1,4 +1,5 @@
 import Badge from "./Badge";
+import PropTypes from "prop-types";
 
 const TONES = {
   Activa: "success", Activo: "success", Aprobada: "success", Disponible: "success",
@@ -36,3 +37,9 @@ export default function StatusBadge({ status, tone, className }) {
     </Badge>
   );
 }
+
+StatusBadge.propTypes = {
+  status: PropTypes.string,
+  tone: PropTypes.oneOf(["teal", "success", "warning", "danger", "neutral"]),
+  className: PropTypes.string,
+};

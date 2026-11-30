@@ -1,6 +1,7 @@
 import "../../styles/Avatar.css";
+import PropTypes from "prop-types";
 
-/** Foto (src) o, si no hay, la inicial del nombre. size: "sm" | "md" | "lg" */
+/** Foto, si no hay foto se toma la inicial del nombre */
 export default function Avatar({ name = "", src, size = "md", className = "" }) {
   const initial = name.trim()[0]?.toUpperCase() ?? "?";
 
@@ -10,3 +11,10 @@ export default function Avatar({ name = "", src, size = "md", className = "" }) 
     </span>
   );
 }
+
+Avatar.propTypes = {
+  name: PropTypes.string,
+  src: PropTypes.string,
+  size: PropTypes.oneOf(["sm", "md", "lg", "xl"]),
+  className: PropTypes.string,
+};

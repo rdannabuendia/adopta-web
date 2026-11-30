@@ -1,3 +1,4 @@
+import PropTypes from "prop-types";
 import { PawIcon } from "../../../components/ui/Icons";
 import "../../../styles/LoginPage.css";
 import heroImage from "../../../assets/img/hero_login.jpg"; 
@@ -28,3 +29,7 @@ export default function AuthLayout({ children }) {
     </main>
   );
 }
+
+AuthLayout.propTypes = {
+  children: PropTypes.node,
+};

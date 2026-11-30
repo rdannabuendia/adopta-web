@@ -1,6 +1,7 @@
 import BaseButton from "./BaseButton";
 import SearchInput from "./SearchInput";
 import "../../styles/ListToolbar.css";
+import PropTypes from "prop-types";
 
 export default function ListToolbar({
   search,
@@ -26,3 +27,13 @@ export default function ListToolbar({
     </div>
   );
 }
+
+ListToolbar.propTypes = {
+  search: PropTypes.string,
+  onSearchChange: PropTypes.func,
+  searchPlaceholder: PropTypes.string,
+  onToggleFilters: PropTypes.func,
+  filtersOpen: PropTypes.bool,
+  activeFilters: PropTypes.number,
+  filterLabel: PropTypes.string,
+};

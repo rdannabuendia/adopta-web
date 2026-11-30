@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import "../../styles/DropdownMenu.css";
+import PropTypes from "prop-types";
 
 /**
  * Props
@@ -81,3 +82,20 @@ export default function DropdownMenu({
     </div>
   );
 }
+
+DropdownMenu.propTypes = {
+  trigger: PropTypes.func.isRequired,
+  triggerClassName: PropTypes.string,
+  header: PropTypes.node,
+  items: PropTypes.arrayOf(
+    PropTypes.shape({
+      label: PropTypes.string.isRequired,
+      icon: PropTypes.node,
+      to: PropTypes.string,
+      onClick: PropTypes.func,
+      danger: PropTypes.bool,
+    })
+  ),
+  align: PropTypes.oneOf(["right", "left"]),
+  className: PropTypes.string,
+};

@@ -1,4 +1,5 @@
 import "../../styles/MediaCard.css";
+import PropTypes from "prop-types";
 
 /**
  * Tarjeta con imagen arriba (mascotas, organizaciones, etc.)
@@ -29,3 +30,16 @@ export default function MediaCard({
     </article>
   );
 }
+
+MediaCard.propTypes = {
+  image: PropTypes.string,
+  imageAlt: PropTypes.string,
+  fit: PropTypes.oneOf(["cover", "contain"]),
+  placeholder: PropTypes.node,
+  badge: PropTypes.node,
+  title: PropTypes.node,
+  subtitle: PropTypes.node,
+  meta: PropTypes.node,
+  footer: PropTypes.node,
+  className: PropTypes.string,
+};

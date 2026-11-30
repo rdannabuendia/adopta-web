@@ -1,6 +1,7 @@
 import Avatar from "./Avatar";
 import Card from "./Card";
 import "../../styles/ProfileCard.css";
+import PropTypes from "prop-types";
 
 /**
  * Tarjeta con avatar + datos clave (persona adoptante, mascota adoptada…).
@@ -27,3 +28,16 @@ export default function ProfileCard({ title, name, src, lines = [], className = 
     </Card>
   );
 }
+
+ProfileCard.propTypes = {
+  title: PropTypes.string,
+  name: PropTypes.string,
+  src: PropTypes.string,
+  lines: PropTypes.arrayOf(
+    PropTypes.shape({
+      label: PropTypes.string.isRequired,
+      value: PropTypes.node,
+    })
+  ),
+  className: PropTypes.string,
+};

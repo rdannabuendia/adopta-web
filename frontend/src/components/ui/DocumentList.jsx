@@ -2,6 +2,7 @@ import { useState } from "react";
 import Alert from "./Alert";
 import BaseButton from "./BaseButton";
 import "../../styles/DocumentList.css";
+import PropTypes from "prop-types";
 
 export default function DocumentList({ documents = [], labels = {}, onView, title = "Documentos" }) {
   const [error, setError] = useState("");
@@ -34,3 +35,16 @@ export default function DocumentList({ documents = [], labels = {}, onView, titl
     </section>
   );
 }
+
+DocumentList.propTypes = {
+  documents: PropTypes.arrayOf(
+    PropTypes.shape({
+      idDocumento: PropTypes.oneOfType([PropTypes.string, PropTypes.number]).isRequired,
+      tipo: PropTypes.string,
+      nombreOriginal: PropTypes.string,
+    })
+  ),
+  labels: PropTypes.objectOf(PropTypes.string),
+  onView: PropTypes.func,
+  title: PropTypes.string,
+};

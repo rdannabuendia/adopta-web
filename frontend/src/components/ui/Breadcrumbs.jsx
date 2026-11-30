@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import "../../styles/Breadcrumbs.css";
+import PropTypes from "prop-types";
 
 /** items: [{ label, to? }]. El último (sin `to`) es la página actual. */
 export default function Breadcrumbs({ items = [], className = "" }) {
@@ -17,3 +18,13 @@ export default function Breadcrumbs({ items = [], className = "" }) {
     </nav>
   );
 }
+
+Breadcrumbs.propTypes = {
+  items: PropTypes.arrayOf(
+    PropTypes.shape({
+      label: PropTypes.string.isRequired,
+      to: PropTypes.string,
+    })
+  ),
+  className: PropTypes.string,
+};

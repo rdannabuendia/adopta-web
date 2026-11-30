@@ -1,3 +1,4 @@
+import PropTypes from "prop-types";
 import { useMemo } from "react";
 import Alert from "../../../components/ui/Alert";
 import BaseButton from "../../../components/ui/BaseButton";
@@ -7,14 +8,12 @@ import StatusBadge from "../../../components/ui/StatusBadge";
 import { useAsync } from "../../../hooks/useAsync";
 import { abrirArchivoSolicitud, listarDocumentosSolicitud } from "../services/solicitudesService";
 
-/** Documentos que el adoptante adjuntó a la solicitud (y los que aún faltan). */
 export default function DocumentosSolicitudModal({ open, idSolicitud, onClose }) {
   const { data: requisitos, loading, error } = useAsync(
     () => (open ? listarDocumentosSolicitud(idSolicitud) : Promise.resolve(null)),
     [open, idSolicitud]
   );
 
-  // DocumentList espera { idDocumento, tipo, nombreOriginal }: un renglón por archivo
   const documentos = useMemo(
     () =>
       (requisitos ?? []).flatMap((r) =>
@@ -63,3 +62,9 @@ export default function DocumentosSolicitudModal({ open, idSolicitud, onClose })
     </Modal>
   );
 }
+
+DocumentosSolicitudModal.propTypes = {
+  open: PropTypes.bool,
+  idSolicitud: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
+  onClose: PropTypes.func.isRequired,
+};

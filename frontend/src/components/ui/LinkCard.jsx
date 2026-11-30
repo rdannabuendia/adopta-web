@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import "../../styles/LinkCard.css";
+import PropTypes from "prop-types";
 
 /** Tarjeta clicable: icono + título + descripción. `icon` es un componente (no un elemento). */
 export default function LinkCard({ to, icon: Icon, title, description, className = "" }) {
@@ -15,3 +16,11 @@ export default function LinkCard({ to, icon: Icon, title, description, className
     </Link>
   );
 }
+
+LinkCard.propTypes = {
+  to: PropTypes.string.isRequired,
+  icon: PropTypes.elementType,
+  title: PropTypes.node,
+  description: PropTypes.node,
+  className: PropTypes.string,
+};

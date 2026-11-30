@@ -1,5 +1,6 @@
 import BaseButton from "./BaseButton";
 import Modal from "./Modal";
+import PropTypes from "prop-types";
 
 export default function ConfirmDialog({
   open, title, children, confirmLabel = "Confirmar", cancelLabel = "Cancelar",
@@ -21,3 +22,14 @@ export default function ConfirmDialog({
     </Modal>
   );
 }
+
+ConfirmDialog.propTypes = {
+  open: PropTypes.bool,
+  title: PropTypes.node,
+  children: PropTypes.node,
+  confirmLabel: PropTypes.node,
+  cancelLabel: PropTypes.node,
+  busy: PropTypes.bool,
+  onConfirm: PropTypes.func,
+  onClose: PropTypes.func,
+};

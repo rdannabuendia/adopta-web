@@ -1,3 +1,4 @@
+import PropTypes from "prop-types";
 import "./Hero.css";
 import banner from "../../../../assets/img/banner_inicio.jpg";
 import BaseButton from "../../../../components/ui/BaseButton";
@@ -46,3 +47,5 @@ export default function Hero() {
     </section>
   );
 }
+
+HuellaBlanca.propTypes = { className: PropTypes.string };

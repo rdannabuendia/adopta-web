@@ -1,3 +1,4 @@
+import PropTypes from "prop-types";
 import { useEffect, useRef, useState } from "react";
 import BaseButton from "../../../../components/ui/BaseButton";
 import "./Platforms.css";
@@ -201,3 +202,6 @@ export default function Platforms() {
     </section>
   );
 }
+
+MaskIcon.propTypes = { src: PropTypes.string.isRequired, className: PropTypes.string };
+Svg.propTypes = { children: PropTypes.node, className: PropTypes.string };

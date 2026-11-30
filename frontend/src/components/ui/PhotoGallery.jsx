@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { PawIcon } from "./Icons";
 import "../../styles/PhotoGallery.css";
+import PropTypes from "prop-types";
 
 /** photos: lista de URLs (la primera es la principal) */
 export default function PhotoGallery({ photos = [], alt = "" }) {
@@ -32,3 +33,8 @@ export default function PhotoGallery({ photos = [], alt = "" }) {
     </div>
   );
 }
+
+PhotoGallery.propTypes = {
+  photos: PropTypes.arrayOf(PropTypes.string),
+  alt: PropTypes.string,
+};

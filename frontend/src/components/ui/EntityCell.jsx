@@ -1,5 +1,6 @@
 import Avatar from "./Avatar";
 import "../../styles/EntityCell.css";
+import PropTypes from "prop-types";
 
 export default function EntityCell({ name, imageUrl, subtitle }) {
   return (
@@ -12,3 +13,9 @@ export default function EntityCell({ name, imageUrl, subtitle }) {
     </div>
   );
 }
+
+EntityCell.propTypes = {
+  name: PropTypes.string,
+  imageUrl: PropTypes.string,
+  subtitle: PropTypes.node,
+};
